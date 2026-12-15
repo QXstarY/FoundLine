@@ -26,8 +26,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="main.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="main.js?v=6" defer></script>
 </head>
 <body>
   <main>
@@ -102,7 +102,7 @@
     </div>
 
     <section class="abstract" id="paper" aria-labelledby="abstract">
-      <h2 id="abstract">Abstract</h2>
+      <h2 id="abstract" class="section-title">Abstract</h2>
       <p>
         We address the problem of reconstructing 3D line segments and their associated 2D observation tracks from multi-view images with known camera poses.
         Existing proposal-based methods rely heavily on cross-view line matches and sparse 3D points, often missing valid 3D lines or reconstructing them inaccurately in weakly textured or low-parallax regions.
@@ -116,7 +116,72 @@
         Experiments show that FoundLine substantially improves reconstruction completeness while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.
       </p>
     </section>
+
+    <section class="pipeline" id="pipeline" aria-labelledby="pipeline-heading">
+      <h2 class="section-title" id="pipeline-heading">Pipeline</h2>
+      <figure>
+        <a class="diagram" href="assets/pipeline.pdf" data-frame="0" aria-haspopup="dialog"
+           aria-label="Enlarge the complete FoundLine pipeline">
+          <img src="assets/pipeline.webp" width="3360" height="1680" loading="lazy" decoding="async"
+               alt="Posed images and SfM points provide the inputs. Plane and depth priors guide the initial line map, which feeds back into plane reconstruction, joint optimization, and missing-line recovery.">
+          <span class="expand">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>
+            <span>Enlarge</span>
+          </span>
+        </a>
+        <figcaption class="pipeline-stages">
+          <a href="assets/pipeline.pdf" data-frame="1" aria-haspopup="dialog">
+            <span class="stage-title"><span class="index">01</span>Plane extraction</span>
+            <span class="description">FoundLine estimates 3D planes from depth, normals, SAM masks, and sparse SfM points.</span>
+          </a>
+          <a href="assets/pipeline.pdf" data-frame="2" aria-haspopup="dialog">
+            <span class="stage-title"><span class="index">02</span>Line reconstruction</span>
+            <span class="description">Plane and depth priors provide line proposals that triangulation alone can miss.</span>
+          </a>
+          <a href="assets/pipeline.pdf" data-frame="3" aria-haspopup="dialog">
+            <span class="stage-title"><span class="index">03</span>Optimization &amp; recovery</span>
+            <span class="description">The initial lines help refine the planes, which then guide missing-line recovery.</span>
+          </a>
+        </figcaption>
+      </figure>
+    </section>
   </main>
+
+  <dialog aria-label="FoundLine pipeline" class="viewer">
+    <div class="viewer-toolbar">
+      <h2>Pipeline</h2>
+      <div class="viewer-zoom" role="group" aria-label="Figure zoom">
+        <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <button type="button" data-zoom="fit" aria-label="Fit diagram to window" title="Fit to window">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M8 9h8v6H8Z"/></svg>
+        </button>
+        <button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+      </div>
+      <a class="figure-pdf" href="assets/pipeline.pdf" target="_blank" rel="noopener"
+         aria-label="Open the original pipeline figure as a PDF in a new tab">PDF
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+      <form method="dialog">
+        <button type="submit" aria-label="Close pipeline" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="viewer-locator" aria-hidden="true"><span></span></div>
+    <div class="viewer-window" tabindex="0" role="region" aria-label="Scrollable pipeline diagram">
+      <div class="viewer-frame"><img width="3360" height="1680" alt="" draggable="false"></div>
+    </div>
+    <div class="viewer-navigation" role="group" aria-label="Choose a pipeline stage">
+      <button type="button" aria-pressed="true">Overview</button>
+      <button type="button" aria-pressed="false"><span>01 </span>Planes</button>
+      <button type="button" aria-pressed="false"><span>02 </span>Lines</button>
+      <button type="button" aria-pressed="false"><span>03 </span>Optimization<span> &amp; recovery</span></button>
+    </div>
+  </dialog>
 
   <dialog id="bibtex" aria-labelledby="cite-title">
     <form method="dialog"><button class="close" aria-label="Close citation">×</button></form>

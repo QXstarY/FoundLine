@@ -191,17 +191,19 @@ summary::-webkit-details-marker { display: none; }
 .resources a:hover, .action:hover { background: #23476a; border-color: #23476a; }
 .resources .citation:hover { background: #f5f9fc; border-color: #6f879d; }
 
-/* Abstract. The small registration marks echo the corners of the banner. */
-.abstract {
+/* The small registration marks echo the corners of the banner. */
+.abstract, .pipeline .section-title {
   width: min(60rem, 100% - clamp(32px, 8vw, 88px));
-  margin: 0 auto;
+  margin-inline: auto;
+}
+.abstract {
   padding-bottom: clamp(28px, 3vw, 44px);
   color: #30455a;
   font-size: 1rem;
   line-height: 1.5;
 }
-.abstract, .abstract h2 { scroll-margin-top: 2rem; }
-.abstract h2 {
+.abstract, .section-title, .pipeline { scroll-margin-top: 2rem; }
+.section-title {
   display: flex;
   align-items: center;
   gap: clamp(14px, 1.6vw, 22px);
@@ -211,7 +213,7 @@ summary::-webkit-details-marker { display: none; }
   line-height: 1.2;
   letter-spacing: -.035em;
 }
-.abstract h2::before, .abstract h2::after {
+.section-title::before, .section-title::after {
   content: "";
   flex: 1;
   height: 11px;
@@ -220,12 +222,89 @@ summary::-webkit-details-marker { display: none; }
     linear-gradient(#9bacbb 0 0) right center / 11px 1px no-repeat,
     linear-gradient(var(--rule) 0 0) center / 100% 1px no-repeat;
 }
-.abstract h2::after { transform: scaleX(-1); }
+.section-title::after { transform: scaleX(-1); }
 .abstract p { text-align: justify; text-wrap: pretty; }
 .abstract p + p { margin-top: .625rem; }
 .abstract strong { color: var(--ink); }
 .wordmark { letter-spacing: -.045em; }
 .wordmark span { color: var(--rust); }
+
+/* The paper figure has its own white margins and can use a wider measure. */
+.pipeline { padding-bottom: clamp(36px, 5vw, 68px); }
+.pipeline .section-title { margin-bottom: 10px; }
+.pipeline figure { width: min(75rem, 98%); margin: 0 auto; }
+.diagram { display: block; position: relative; cursor: zoom-in; }
+.diagram img { display: block; width: 100%; height: auto; }
+.expand {
+  display: inline-flex;
+  position: absolute;
+  left: 1.7%;
+  bottom: 3.1%;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  border: 1px solid #cdd9e3;
+  border-radius: 2rem;
+  padding: 0 13px;
+  min-height: 35px;
+  color: var(--text);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.expand svg, .viewer svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.diagram:is(:hover,:focus-visible) .expand { color: var(--ink); border-color: #a7b8c7; background: var(--mist); }
+.pipeline-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 36px);
+  margin: 10px 1.6% 0;
+}
+.pipeline-stages a {
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+  cursor: zoom-in;
+  color: var(--text);
+}
+.stage-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -.03em;
+}
+.stage-title .index {
+  font: 400 .98rem/1 ui-monospace, monospace;
+  color: var(--rust);
+}
+.stage-title::after {
+  content: "";
+  margin-left: auto;
+  flex: 0 0 18px;
+  height: 18px;
+  background: #62798e;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15.5 15.5 5.5 5.5M7 10h6m-3-3v6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pipeline-stages .description {
+  display: block;
+  margin-top: 7px;
+  font-size: .9375rem;
+  line-height: 1.48;
+  text-wrap: pretty;
+}
+.pipeline-stages a:is(:hover,:focus-visible) { border-color: var(--accent); }
+.pipeline-stages a:is(:hover,:focus-visible) .stage-title { color: var(--rust); }
+.pipeline-stages a:is(:hover,:focus-visible) .stage-title::after { background: var(--rust); }
 
 /* Citation dialog */
 body:has(dialog[open]) { overflow: hidden; }
@@ -246,6 +325,85 @@ dialog h2 { font-size: clamp(1.33rem, 3vw, 1.7rem); line-height: 1.26; letter-sp
 pre { background: var(--mist); padding: 18px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin: 22px 0 0; font-size: .91rem; }
 .action { margin-top: 24px; font-size: .9375rem; }
 
+/* The figure opens in a native dialog, with the original PDF always available. */
+.viewer {
+  width: min(96vw, 108rem);
+  max-width: none;
+  height: min(94dvh, 65rem);
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer-toolbar, .viewer-zoom, .viewer-navigation, .viewer button, .figure-pdf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.viewer-toolbar {
+  border-bottom: 1px solid var(--rule);
+  padding: 7px 12px 7px 22px;
+  gap: 12px;
+}
+.viewer h2 { margin-right: auto; font-size: 1.12rem; }
+.viewer button, .figure-pdf {
+  min-width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.viewer-zoom { border-inline: 1px solid var(--rule); padding-inline: 10px; }
+.viewer-zoom button:disabled { opacity: .32; cursor: default; }
+.figure-pdf { gap: 3px; padding-inline: 8px; }
+.figure-pdf svg { width: 16px; }
+.viewer button:enabled:hover, .figure-pdf:hover { background: var(--mist); color: var(--rust); }
+.viewer-window {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--mist);
+  outline-offset: -3px;
+  user-select: none;
+}
+.viewer-window.pan { cursor: grab; }
+.viewer-window.pan:active { cursor: grabbing; }
+.viewer-frame { flex: none; margin: auto; position: relative; overflow: hidden; background: white; box-shadow: 0 0 0 1px var(--rule); }
+.viewer-frame img { position: absolute; height: auto; pointer-events: none; }
+.viewer-locator { display: none; }
+.viewer-navigation {
+  border-top: 1px solid var(--rule);
+  padding: 8px;
+  gap: 6px;
+}
+.viewer-navigation button { display: block; color: var(--text); padding: 0 14px; }
+.viewer-navigation button[aria-pressed="true"] { color: var(--rust); background: #fff2e9; }
+
+@media (max-width: 960px) {
+  .expand { width: 36px; height: 36px; padding: 0; }
+  .expand span { display: none; }
+  .pipeline-stages { margin-inline: 3%; grid-template-columns: .92fr 1fr 1.08fr; }
+  .stage-title { font-size: .95rem; gap: 6px; }
+  .pipeline-stages .description { font-size: .9rem; }
+}
+@media (max-width: 760px) and (min-height: 620px) {
+  .viewer-locator {
+    display: block;
+    position: relative;
+    width: min(82%, 34dvh);
+    aspect-ratio: 2;
+    margin: 12px auto;
+    flex: none;
+    overflow: hidden;
+    background: white url("assets/pipeline.webp") center / contain no-repeat;
+  }
+  .viewer-locator span {
+    position: absolute;
+    box-shadow: 0 0 0 100vw #10263f5e, inset 0 0 0 2px var(--accent);
+  }
+}
 @media (max-width: 760px) {
   .hero { padding: 26px 0 18px; text-align: center; }
   .heading { position: relative; z-index: 1; }
@@ -285,6 +443,19 @@ pre { background: var(--mist); padding: 18px; border-radius: 10px; white-space: 
   .correspondence { margin-top: 2px; }
   .resources { gap: 9px; margin-top: 21px; }
   .resources a { min-width: 0; min-height: 44px; padding: 10px clamp(10px, 4.1vw, 21px); font-size: .94rem; gap: .45em; }
+  .pipeline .section-title { margin-bottom: 14px; }
+  .pipeline-stages { grid-template-columns: 1fr; gap: 15px; margin-top: 14px; }
+  .pipeline-stages a { padding-top: 12px; }
+  .stage-title { font-size: 1rem; gap: 10px; }
+  .pipeline-stages .description { margin-top: 5px; }
+  .viewer { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .viewer-toolbar { padding-inline: 12px 6px; gap: 3px; }
+  .viewer h2 { font-size: 1rem; }
+  .viewer-zoom { border: 0; padding: 0; }
+  .viewer-navigation { gap: 0; padding: 6px 3px max(6px, env(safe-area-inset-bottom)); }
+  .viewer-navigation button { padding: 0 clamp(5px, 2.3vw, 16px); font-size: .8125rem; }
+  .viewer-navigation button span { display: none; }
+  .figure-pdf { padding-inline: 5px; }
   pre { font-size: .85rem; padding: 12px 10px; }
   pre code { font-size: inherit; }
 }
