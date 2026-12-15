@@ -2,7 +2,6 @@ import {getModel, homePose, projection, makeRenderer} from './geometry.js?v=2';
 
 const section=document.querySelector('#results');
 const strip=section.querySelector('.scene-strip');
-const figures=section.querySelector('#paper-figures');
 const box=section.querySelector('#explorer');
 const $=s=>box.querySelector(s);
 const frame=$('#map-frame'), surface=$('.map-surface'), canvas=$('canvas');
@@ -148,7 +147,7 @@ function repaint(interacting=false) {
   }
   if(!waitingFrame) waitingFrame=requestAnimationFrame(()=>{
     waitingFrame=0;
-    if(!ready||suspended||mode==='figures'||!frame.clientWidth||!frame.clientHeight) return;
+    if(!ready||suspended||!frame.clientWidth||!frame.clientHeight) return;
     let w=frame.clientWidth,h=frame.clientHeight;
     if(isPhoto()) {
       const [iw,ih]=model.meta.imageSize;
@@ -179,8 +178,6 @@ function reset() {
 }
 function sceneUI() {
   box.dataset.mode=mode;
-  figures.hidden=mode!=='figures';
-  $('#interactive-map').hidden=!figures.hidden;
   photo.hidden=curtain.hidden=!isPhoto();
   $('#area-select').hidden=scene!=='aachen'||isPhoto();
   canvas.tabIndex=isPhoto()?-1:0;
@@ -188,12 +185,10 @@ function sceneUI() {
   press(modes,b=>b.dataset.view===mode);
   press(steps,b=>Number(b.dataset.step)===step);
   press(areas,b=>b.dataset.area===area);
-  if(!figures.hidden) section.dispatchEvent(new Event('showfigures'));
 }
 async function sync() {
   const id=++generation;
   sceneUI();
-  if(mode==='figures') return;
   ready=false;retry.hidden=true;busy.classList.remove('failure');
   busy.querySelector('span').textContent='Loading reconstruction…';
   const changed=model?.name!==key();
@@ -223,7 +218,7 @@ async function sync() {
     busy.hidden=false;busy.classList.add('failure');
     busy.querySelector('span').textContent='View unavailable.';
     retry.hidden=false;
-    hint.textContent='You can still open Figures.';
+    hint.textContent='Retry or choose another scene.';
   } finally {clearTimeout(timer);}
 }
 retry.addEventListener('click',()=>{if(isPhoto()) photo.removeAttribute('src');sync();});
@@ -240,7 +235,19 @@ stroke.addEventListener('input',()=>repaint(true));
 group(modes,b=>{closePanels();mode=b.dataset.view;sync();});
 group(steps,b=>{closePanels();step=Number(b.dataset.step);defaults();sync();});
 group(areas,b=>{area=b.dataset.area;sync();});
-strip.addEventListener('scenechange',e=>{scene=e.detail;closePanels();sync();});
+const scenes=[...strip.querySelectorAll('button')];
+for(const b of scenes) b.title=b.dataset.source;
+group(scenes,b=>{
+  if(b.dataset.scene===scene) return;
+  scene=b.dataset.scene;
+  press(scenes,item=>item===b);
+  // Scroll only the horizontal strip, keeping the current camera in view.
+  if(strip.scrollWidth>strip.clientWidth) {
+    const item=b.getBoundingClientRect(), row=strip.getBoundingClientRect();
+    strip.scrollLeft+=item.left+item.width/2-row.left-row.width/2;
+  }
+  closePanels();sync();
+});
 $('#reset-map').addEventListener('click',reset);
 $('#reset-map').addEventListener('keydown',e=>{if(e.key==='r') reset();});
 
@@ -256,7 +263,7 @@ expand.addEventListener('click',()=>{
   repaint();
 });
 modal.addEventListener('close',()=>{
-  closePanels();figures.before(box);section.style.minHeight='';
+  closePanels();strip.after(box);section.style.minHeight='';
   expand.title='Expand viewer';expand.setAttribute('aria-label',expand.title);
   expand.focus({preventScroll:true});repaint();
 });
@@ -322,7 +329,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();suspended=true
 canvas.addEventListener('webglcontextrestored',()=>{suspended=false;draw=null;repaint();});
 new ResizeObserver(()=>repaint()).observe(frame);
 all('svg').forEach(el=>el.setAttribute('aria-hidden','true'));
-defaults();box.hidden=false;sceneUI();
+defaults();strip.hidden=false;box.hidden=false;sceneUI();
 if('IntersectionObserver' in window) {
   const lazy=new IntersectionObserver(([entry])=>{
     if(entry.isIntersecting) {

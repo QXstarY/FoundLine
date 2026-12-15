@@ -1,4 +1,54 @@
-/* Interactive reconstructions. Keep the scene strip and figures shared. */
+/* Interactive reconstructions and calibrated photo overlays. */
+.results {
+  width: min(60rem, 100% - clamp(32px, 8vw, 88px));
+  margin-inline: auto;
+  scroll-margin-top: 2rem;
+  padding-bottom: clamp(32px, 4vw, 54px);
+}
+.scene-strip {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 16px);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+}
+.scene-strip::-webkit-scrollbar { display: none; }
+.scene-strip button {
+  position: relative;
+  flex: 1 0 6.6rem;
+  padding: 4px 0 11px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  scroll-snap-align: center;
+  outline-offset: -3px;
+}
+.scene-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.22;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-bottom: 9px;
+  transition: opacity .15s;
+}
+.scene-strip button[aria-pressed=false]:not(:hover) img {
+  opacity: .82;
+}
+.scene-strip button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+.scene-strip button[aria-pressed=true], .scene-strip button:hover { color: var(--rust); }
+.scene-strip button[aria-pressed=true]::after { background: var(--accent); }
+.scene-strip button[aria-pressed=false]:hover::after { background: #f5c299; }
+
 #explorer {
   --edge: #d7e1e9;
   --ground: #f5f9fc;
@@ -108,15 +158,37 @@
 .stroke-setting { margin-top: 6px; justify-content: space-between; border-block: 1px solid var(--rule); padding-block: 8px; }
 .stroke-setting input { width: 54%; }
 .restore-layers { margin-top: 6px; min-height: 30px; font-size: .82rem; }
-#explorer[data-mode=photo] .map-scale, #explorer[data-mode=figures] .map-tools,
-.map-dialog [data-view=figures] { display: none; }
+#explorer[data-mode=photo] .map-scale { display: none; }
 #explorer[data-mode=photo] .map-surface { border-radius: 2px; }
 #explorer[data-mode=photo] .map-overlay {
   background: rgba(5,20,34,.46); clip-path: inset(0 0 0 var(--split,36%));
 }
 .map-curtain { pointer-events: none; }
 .map-curtain input { cursor: ew-resize; opacity: 0; pointer-events: auto; touch-action: pan-y; }
-#explorer .split-marker svg { width: 34px; height: 34px; }
+.split-marker {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #ffffffc9;
+}
+#explorer .split-marker svg {
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--ink);
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 7px #10263f38;
+}
 .map-curtain:has(input:focus-visible) .split-marker svg { outline: 3px solid var(--accent); }
 .original-tag, .projection-tag {
   position: absolute; bottom: 10px; background: #081c32b8; color: #fff;
@@ -138,6 +210,10 @@
   .map-meta { font-size: .78rem; }
   .map-legend { gap: 9px; }
   .map-hint { font-size: .75rem; }
+}
+@media (max-width: 760px) {
+  .scene-strip button { font-size: .8125rem; padding-bottom: 10px; flex-basis: max(6.1rem, 26%); }
+  .scene-strip img { margin-bottom: 7px; aspect-ratio: 1.8; }
 }
 @media (max-width: 760px), (max-height: 500px) {
   .map-dialog { width: 100vw; height: 100dvh; border: 0; border-radius: 0; padding: 8px 12px 3px; }
@@ -169,7 +245,7 @@
 }
 @media (max-width: 460px) {
   .view-bar { gap: 2px; }
-  .view-bar button { font-size: .76rem; min-height: 34px; padding-inline: 7px; }
+  .view-bar button { font-size: .8rem; min-height: 36px; padding-inline: 9px; }
   .map-tools { gap: 0; }
   .map-tools button { padding-inline: 6px; min-width: 30px; }
   .map-stages button { font-size: clamp(.66rem,3.02vw,.76rem); }
@@ -179,7 +255,7 @@
   .map-stages button[data-step="2"] { flex: 1.18; }
 }
 @media (max-width: 365px) {
-  .view-choices button { font-size: .715rem; padding-inline: 5px; }
+  .view-choices button { font-size: .765rem; padding-inline: 6px; }
   .map-tools button { padding-inline: 4px; min-width: 27px; }
   .map-stages button[data-step="2"] { flex: 1.23; }
   .map-legend span { font-size: .708rem; }
