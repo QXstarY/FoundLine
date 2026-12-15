@@ -27,10 +27,10 @@
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="results.css?v=3">
+  <link rel="stylesheet" href="results.css?v=4">
   <script src="main.js?v=6" defer></script>
   <link rel="stylesheet" href="explore.css?v=2">
-  <script type="module" src="results.js?v=3"></script>
+  <script type="module" src="results.js?v=4"></script>
   <script type="module" src="explore.js?v=3"></script>
 </head>
 <body>
@@ -254,13 +254,20 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9m7 9V4m7 14v-6M2 21h20"/></svg>
             3D Line Mapping
           </button>
-          <button type="button" aria-pressed="false">
+          <button id="sfm-refinement" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+            SfM Refinement
+          </button>
+          <button id="visual-localization" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
             Visual Localization
           </button>
         </div>
         <div class="bench-detector"><span>Detector</span><div class="bench-filters" role="group" aria-label="Line detector"></div></div>
-        <p class="loc-setup" hidden>LSD + SOLD2 · Metric3Dv2 priors for FoundLine</p>
+        <label class="sfm-setup" hidden><span>Scene</span><span>Hypersim</span>
+          <select aria-label="Hypersim scene"></select>
+        </label>
+        <p class="loc-setup" hidden>Line matches with LSD + SOLD2</p>
       </div>
       <div class="bench-datasets bench-filters" role="group" aria-label="Benchmark dataset"></div>
       <div class="bench-board"></div>

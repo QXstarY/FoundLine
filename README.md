@@ -20,9 +20,11 @@ The viewer loads the glTF files under `assets/recon/` on demand. Each scene uses
 
 ## Quantitative results
 
-The mapping table compares length recall and inlier percentage at 5 mm on Hypersim and Tanks and Temples. Select DeepLSD, LSD or ScaleLSD to change the detector. Bars start at zero and use a separate scale for each dataset. **All metrics** includes the other distance thresholds, average track support and the LiP-Map variants evaluated on Hypersim.
+**[3D Line Mapping](https://qxstary.github.io/FoundLine/#quantitative-results)** compares length recall and inlier percentage at 5 mm on Hypersim and Tanks and Temples. Select DeepLSD, LSD or ScaleLSD to change the detector. Bars start at zero and use a separate scale for each dataset. The four LiP-Map rows on Hypersim combine Metric3Dv2 or VGGT with a minimum of one or four supporting views. **All metrics** includes the remaining distance thresholds and average track support.
 
-**Visual Localization** reports median translation and rotation errors and pose accuracy at 5 cm / 5° on 7Scenes and Cambridge Landmarks.
+**[SfM Refinement](https://qxstary.github.io/FoundLine/#sfm-refinement)** shows the average over eight Hypersim scenes and the results for each scene from Section G.2 of the supplement. COLMAP with SuperPoint provides the initial reconstruction. Each `+` row adds the corresponding line map for joint point–line bundle adjustment. The table reports median relative translation and rotation errors and pose accuracy at 5 mm / 0.5°.
+
+**[Visual Localization](https://qxstary.github.io/FoundLine/#visual-localization)** reports median translation and rotation errors and pose accuracy at 5 cm / 5° on 7Scenes and Cambridge Landmarks. Each `+` row combines the corresponding line matches with HLoc point matches.
 
 ## Local preview
 

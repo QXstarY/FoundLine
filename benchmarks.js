@@ -81,3 +81,81 @@ export const localization = [
     oursM: [6.6, 0.12, 47.3],
   } },
 ];
+
+// Supplement G.2, Hypersim. Median relative translation (mm), median relative
+// rotation (degrees) and accuracy (%) at 5 mm / 0.5 degrees. Use the reported
+// averages to avoid rounding the per-scene values a second time.
+export const refinement = [
+  { name: 'Average (8 scenes)', scores: {
+    colmap: [3.7, 0.088, 68.8],
+    limap: [2.8, 0.061, 79.9],
+    increlm: [2.6, 0.065, 81.7],
+    clmap: [2.3, 0.051, 86.4],
+    lipV: [3.4, 0.081, 73.8],
+    oursV: [2.2, 0.047, 89.1],
+  } },
+  { name: 'ai_001_001', scores: {
+    colmap: [3.1, 0.078, 91.8],
+    limap: [2.1, 0.052, 97.9],
+    increlm: [2.6, 0.114, 92.9],
+    clmap: [1.9, 0.043, 97.9],
+    lipV: [2.7, 0.054, 96.9],
+    oursV: [1.9, 0.039, 99.0],
+  } },
+  { name: 'ai_001_002', scores: {
+    colmap: [2.8, 0.079, 67.7],
+    limap: [2.0, 0.043, 86.9],
+    increlm: [1.9, 0.039, 83.8],
+    clmap: [1.7, 0.040, 91.9],
+    lipV: [2.2, 0.101, 81.8],
+    oursV: [1.6, 0.032, 91.9],
+  } },
+  { name: 'ai_001_003', scores: {
+    colmap: [5.3, 0.121, 47.0],
+    limap: [3.7, 0.094, 75.0],
+    increlm: [3.2, 0.079, 79.0],
+    clmap: [3.4, 0.069, 79.0],
+    lipV: [3.8, 0.091, 71.0],
+    oursV: [3.0, 0.067, 88.0],
+  } },
+  { name: 'ai_001_004', scores: {
+    colmap: [3.2, 0.063, 76.0],
+    limap: [2.1, 0.044, 88.0],
+    increlm: [3.0, 0.059, 82.0],
+    clmap: [1.9, 0.047, 90.0],
+    lipV: [3.8, 0.072, 74.0],
+    oursV: [1.8, 0.033, 91.0],
+  } },
+  { name: 'ai_001_005', scores: {
+    colmap: [3.3, 0.072, 77.0],
+    limap: [3.1, 0.058, 74.0],
+    increlm: [2.3, 0.048, 87.0],
+    clmap: [2.1, 0.047, 88.0],
+    lipV: [3.4, 0.077, 76.0],
+    oursV: [2.2, 0.055, 92.0],
+  } },
+  { name: 'ai_001_006', scores: {
+    colmap: [2.9, 0.052, 74.0],
+    limap: [2.2, 0.037, 85.0],
+    increlm: [1.9, 0.046, 92.0],
+    clmap: [1.9, 0.052, 89.0],
+    lipV: [2.7, 0.055, 81.0],
+    oursV: [1.8, 0.052, 92.0],
+  } },
+  { name: 'ai_001_007', scores: {
+    colmap: [2.0, 0.071, 81.0],
+    limap: [1.9, 0.058, 81.0],
+    increlm: [1.7, 0.051, 79.0],
+    clmap: [1.9, 0.049, 81.0],
+    lipV: [2.2, 0.070, 76.0],
+    oursV: [1.8, 0.045, 81.0],
+  } },
+  { name: 'ai_001_008', scores: {
+    colmap: [6.7, 0.164, 36.0],
+    limap: [4.9, 0.098, 51.0],
+    increlm: [4.5, 0.081, 58.0],
+    clmap: [3.5, 0.064, 74.0],
+    lipV: [6.5, 0.129, 34.0],
+    oursV: [3.2, 0.052, 78.0],
+  } },
+];

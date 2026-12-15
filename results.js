@@ -1,26 +1,34 @@
-import { mapping, localization } from './benchmarks.js?v=1';
+import { mapping, refinement, localization } from './benchmarks.js?v=2';
 
 const section = document.querySelector('#quantitative-results');
 const dialog = document.querySelector('.metrics-dialog');
 const board = section.querySelector('.bench-board');
 const note = section.querySelector('.bench-summary p');
 const more = section.querySelector('.all-metrics');
+const scene = section.querySelector('.sfm-setup select');
 const narrow = matchMedia('(max-width: 750px)');
 const smallTable = matchMedia('(max-width: 840px)');
 const detectors = ['DeepLSD', 'LSD', 'ScaleLSD'];
 const measures = ['Recall', 'Inliers', 'Support'];
-const mainMethods = ['limap', 'increlm', 'clmap', 'oursM', 'oursV'];
+const taskHashes = ['#quantitative-results', '#sfm-refinement', '#visual-localization'];
 const names = {
   limap: 'LIMAP', increlm: 'IncreLM', clmap: 'CLMAP', hloc: 'HLoc', lip: 'LiP-Map',
+  colmap: 'COLMAP', lipV: 'LiP-Map <span>(VGGT)</span>',
   oursM: 'FoundLine <span>(Metric3Dv2)</span>', oursV: 'FoundLine <span>(VGGT)</span>'
 };
+const variants = {};
 for (const n of [1, 4]) {
   for (const [key, prior] of [['M', 'Metric3Dv2'], ['V', 'VGGT']]) {
-    names['lip' + key + n] = 'LiP-Map <span>(' + prior + ')</span> <small>n<sub>v</sub> = ' + n + '</small>';
+    const id = 'lip' + key + n;
+    const label = 'LiP-Map <span>(' + prior + ')</span>';
+    names[id] = label + ' <small>n<sub>v</sub> = ' + n + '</small>';
+    variants[id] = '<div class="variant">' + label + ' <small title="Minimum supporting views">≥' +
+      n + (n === 1 ? ' view' : ' views') + '</small></div>';
   }
 }
 
-let task = 0, detector = 0, dataset = 0, fullDataset = 0, measure = 0;
+let task = Math.max(0, taskHashes.indexOf(location.hash));
+let detector = 0, dataset = 0, fullDataset = 0, measure = 0;
 
 // Native buttons retain their keyboard behavior. Arrow keys also move within a group.
 function group(el, labels, onSelect) {
@@ -48,12 +56,22 @@ function group(el, labels, onSelect) {
   return index => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
 }
 
-const selectTask = group(section.querySelector('.bench-tasks'), null, i => {
+function changeTask(i) {
   task = i;
   dataset = 0;
   showDatasets = datasetGroup();
   render();
+}
+const selectTask = group(section.querySelector('.bench-tasks'), null, i => {
+  history.replaceState(history.state, '', taskHashes[i]);
+  changeTask(i);
 });
+window.addEventListener('hashchange', () => {
+  const i = taskHashes.indexOf(location.hash);
+  if (i >= 0 && i !== task) changeTask(i);
+});
+scene.replaceChildren(...refinement.map(d => new Option(d.name)));
+scene.addEventListener('change', render);
 const selectDetector = group(section.querySelector('.bench-filters'), detectors, i => {
   const widths = Array.from(board.querySelectorAll('.bar-track i'), el => el.style.width);
   detector = i;
@@ -65,7 +83,8 @@ const selectDetector = group(section.querySelector('.bench-filters'), detectors,
   }
 });
 function datasetGroup() {
-  return group(section.querySelector('.bench-datasets'), (task ? localization : mapping).map(d => d.name), i => {
+  const datasets = task === 2 ? localization : mapping;
+  return group(section.querySelector('.bench-datasets'), datasets.map(d => d.name), i => {
     dataset = i;
     render();
   });
@@ -74,7 +93,7 @@ let showDatasets = datasetGroup();
 
 const arr = (label, down = false) => label + ' <span class="direction">' + (down ? '↓' : '↑') + '</span>';
 const column = text => '<th scope="col">' + text + '</th>';
-const row = (key, cells) => '<tr class="' + key + '"><th scope="row">' + names[key] + '</th>' + cells + '</tr>';
+const row = (key, cells, label = names[key]) => '<tr class="' + key + '"><th scope="row">' + label + '</th>' + cells + '</tr>';
 const value = (n, digits) => n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const lengthText = (data, n) => value(n, data === mapping[0] ? 1 : 0);
 const scores = data => data[detectors[detector]];
@@ -83,62 +102,109 @@ const recall = (data, key) => scores(data)[key][0][five(data)];
 const gain = data => value((recall(data, 'oursV') / recall(data, 'clmap') - 1) * 100, 1) + '%';
 const highlight = (text, best) => best ? '<strong>' + text + '</strong>' : text;
 
+function barCell(width, text) {
+  return '<td class="bar-cell"><div><span class="bar-track" aria-hidden="true"><i style="width:' +
+    width + '%"></i></span><span>' + text + '</span></div></td>';
+}
+
 function recallCells(data, key) {
-  const length = recall(data, key);
-  const inliers = scores(data)[key][1][five(data)];
-  // The scales have a true zero. Raw values are printed for cross-dataset comparisons.
-  const max = Math.max(...mainMethods.map(id => recall(data, id)));
-  const maxInliers = Math.max(...mainMethods.map(id => scores(data)[id][1][five(data)]));
-  const width = (100 * length / max).toFixed(3);
-  return '<td class="length"><div><span class="bar-track" aria-hidden="true"><i style="width:' +
-    width + '%"></i></span><span>' + highlight(lengthText(data, length), length === max) + '</span></div></td>' +
+  const results = scores(data);
+  const k = five(data);
+  const length = results[key][0][k];
+  const inliers = results[key][1][k];
+  const all = Object.values(results);
+  const max = Math.max(...all.map(m => m[0][k]));
+  const maxInliers = Math.max(...all.map(m => m[1][k]));
+  return barCell((100 * length / max).toFixed(3), highlight(lengthText(data, length), length === max)) +
     '<td class="rate">' + highlight(value(inliers, 1) + '%', inliers === maxInliers) + '</td>';
 }
 
-function poseCells(data, key) {
+function mappingRows(shown) {
+  // Only Hypersim includes LiP-Map. Group the missing outdoor cells across its four variants.
+  const methods = [...new Set(shown.flatMap(d => Object.keys(scores(d))))];
+  const missing = methods.filter(key => shown.some(d => !scores(d)[key]));
+  return methods.map(key => row(key, shown.map(d => {
+    if (scores(d)[key]) return recallCells(d, key);
+    if (key !== missing[0]) return '';
+    return '<td class="missing" colspan="2" rowspan="' + missing.length +
+      '">LiP-Map was not evaluated on Tanks and Temples.</td>';
+  }).join(''), variants[key])).join('');
+}
+
+function poseCells(data, key, sfm) {
   const result = data.scores[key];
   if (!result) return '<td class="missing" colspan="3" aria-label="Not reported">—</td>';
   const reported = Object.values(data.scores).filter(Boolean);
+  const digits = [1, sfm ? 3 : 2, 1];
   return result.map((n, i) => {
     const accuracy = i === 2;
     const best = (accuracy ? Math.max : Math.min)(...reported.map(values => values[i]));
-    const text = value(n, i === 1 ? 2 : 1) + (accuracy ? '%' : '');
-    return (accuracy ? '<td class="rate">' : '<td>') + highlight(text, n === best) + '</td>';
+    const text = highlight(value(n, digits[i]) + (accuracy ? '%' : ''), n === best);
+    if (sfm && accuracy) return barCell(n, text);
+    return (accuracy ? '<td class="rate">' : '<td>') + text + '</td>';
   }).join('');
 }
 
+function poseRows(shown, sfm) {
+  const baseline = sfm ? 'colmap' : 'hloc';
+  return Object.keys(shown[0].scores).map(key => {
+    const label = (key === baseline ? '' : '+') + names[key];
+    return row(key, shown.map(d => poseCells(d, key, sfm)).join(''), label);
+  }).join('');
+}
+
+function table(style, description, datasets, titles, cols, rows) {
+  const headers = datasets.map(name => '<th scope="colgroup" colspan="' + titles.length + '">' + name + '</th>').join('');
+  board.innerHTML = '<table class="scores ' + style + '">' +
+    '<caption class="visually-hidden">' + description + '</caption>' +
+    '<colgroup><col class="method-col"></colgroup>' + ('<colgroup>' + cols + '</colgroup>').repeat(datasets.length) +
+    '<thead><tr><th rowspan="2" scope="col">Method</th>' + headers + '</tr><tr>' +
+    titles.map(column).join('').repeat(datasets.length) + '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function renderMapping() {
+  const shown = narrow.matches ? [mapping[dataset]] : mapping;
+  table('map', detectors[detector] + ' line mapping at 5 mm. Bars show length recall within each dataset.',
+    shown.map(d => d.name), [arr('Length recall (m)'), arr('Inliers')],
+    '<col><col class="rate-col">', mappingRows(shown));
+  const stats = shown.map(d => '<strong>' + gain(d) + '</strong> on ' + d.name).join(' and ');
+  note.innerHTML = 'At 5 mm, FoundLine (VGGT) improves length recall over CLMAP by ' + stats + '.';
+}
+
+function renderRefinement() {
+  const data = refinement[scene.selectedIndex];
+  const titles = narrow.matches
+    ? [arr('e<sub>t</sub> (mm)', true), arr('e<sub>r</sub> (°)', true), arr('Acc.')]
+    : [arr('Translation (mm)', true), arr('Rotation (°)', true), arr('Pose accuracy')];
+  table('pose sfm', 'Hypersim ' + data.name + '. Median relative translation and rotation errors and pose accuracy at 5 mm / 0.5°.',
+    ['Hypersim'], titles, '<col><col><col class="acc-col">', poseRows([data], true));
+  const base = data.scores.colmap[2], refined = data.scores.oursV[2];
+  const accuracy = n => '<strong>' + value(n, 1) + '%</strong>';
+  note.innerHTML = 'At 5 mm / 0.5°, ' + (base === refined
+    ? 'COLMAP and COLMAP + FoundLine both achieve ' + accuracy(base) + ' pose accuracy.'
+    : 'FoundLine raises COLMAP pose accuracy from ' + accuracy(base) + ' to ' + accuracy(refined) +
+      ' (<strong>+' + value(refined - base, 1) + ' percentage points</strong>).');
+}
+
+function renderLocalization() {
+  const shown = narrow.matches ? [localization[dataset]] : localization;
+  table('pose', 'Median translation and rotation errors and localization accuracy at 5 cm / 5°.',
+    shown.map(d => d.name), [arr('e<sub>t</sub> (cm)', true), arr('e<sub>r</sub> (°)', true), arr(narrow.matches ? 'Acc.' : 'Accuracy')],
+    '<col><col><col class="acc-col">', poseRows(shown, false));
+  note.innerHTML = 'Each “+” row adds line matches to HLoc. We report median errors and accuracy at <strong>5 cm / 5°</strong>.' +
+    (shown.includes(localization[1]) ? ' A dash indicates an unreported result.' : '');
+}
+
 function render() {
-  const pose = task === 1;
-  const sets = pose ? localization : mapping;
-  const shown = narrow.matches ? [sets[dataset]] : sets;
-  const methods = pose ? Object.keys(localization[0].scores) : mainMethods;
-  const titles = pose
-    ? [arr('e<sub>t</sub> (cm)', true), arr('e<sub>r</sub> (°)', true), arr(narrow.matches ? 'Acc.' : 'Accuracy')]
-    : [arr('Length recall (m)'), arr('Inliers')];
-  const description = pose ? 'Median translation and rotation errors and localization accuracy at 5 cm and 5°'
-    : detectors[detector] + ' line mapping at 5 mm. Bars show length recall within each dataset.';
   selectTask(task);
   selectDetector(detector);
   showDatasets(dataset);
-  section.querySelector('.bench-detector').hidden = pose;
-  section.querySelector('.loc-setup').hidden = !pose;
-  more.hidden = pose;
-  const headers = shown.map(d => '<th scope="colgroup" colspan="' + titles.length + '">' + d.name + '</th>').join('');
-  const cols = pose ? '<col><col><col class="acc-col">' : '<col><col class="rate-col">';
-  const cells = pose ? poseCells : recallCells;
-  board.innerHTML = '<table class="scores ' + (pose ? 'pose' : 'map') + '">' +
-    '<caption class="visually-hidden">' + description + '</caption>' +
-    '<colgroup><col class="method-col"></colgroup>' + ('<colgroup>' + cols + '</colgroup>').repeat(shown.length) +
-    '<thead><tr><th rowspan="2" scope="col">Method</th>' + headers + '</tr><tr>' +
-    titles.map(column).join('').repeat(shown.length) + '</tr></thead><tbody>' +
-    methods.map(key => row(key, shown.map(d => cells(d, key)).join(''))).join('') +
-    '</tbody></table>';
-  if (pose) {
-    note.innerHTML = 'Median translation and rotation errors are shown alongside accuracy at <strong>5 cm / 5°</strong>. A dash indicates an unreported result.';
-  } else {
-    const stats = shown.map(d => '<strong>' + gain(d) + '</strong> on ' + d.name).join(' and ');
-    note.innerHTML = 'At 5 mm, FoundLine (VGGT) improves length recall over CLMAP by ' + stats + '.';
-  }
+  section.querySelector('.bench-detector').hidden = task !== 0;
+  section.querySelector('.bench-datasets').hidden = task === 1;
+  section.querySelector('.sfm-setup').hidden = task !== 1;
+  section.querySelector('.loc-setup').hidden = task !== 2;
+  more.hidden = task !== 0;
+  [renderMapping, renderRefinement, renderLocalization][task]();
 }
 
 // Full table, including LiP-Map for Hypersim only. Phones show one metric group at a time.
