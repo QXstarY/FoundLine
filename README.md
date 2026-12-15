@@ -20,7 +20,9 @@ The viewer loads the glTF files under `assets/recon/` on demand. Each scene uses
 
 ## Quantitative results
 
-**[3D Line Mapping](https://qxstary.github.io/FoundLine/#quantitative-results)** compares length recall and inlier percentage at 5 mm on Hypersim and Tanks and Temples. Select DeepLSD, LSD or ScaleLSD to change the detector. Bars start at zero and use a separate scale for each dataset. The four LiP-Map rows on Hypersim combine Metric3Dv2 or VGGT with a minimum of one or four supporting views. **All metrics** includes the remaining distance thresholds and average track support.
+**[3D Line Mapping](https://qxstary.github.io/FoundLine/#quantitative-results)** compares length recall and inlier percentage at 5 mm on Hypersim and Tanks and Temples. The two datasets appear side by side on larger screens. On phones, select a dataset above the table. Bars start at zero and use a separate scale for each dataset. The four LiP-Map rows on Hypersim combine Metric3Dv2 or VGGT with a minimum of one or four supporting views.
+
+Select DeepLSD, LSD or ScaleLSD to update the tables and FoundLine’s relative gain in length recall over CLMAP for each prior. **All metrics** includes the remaining distance thresholds and average track support.
 
 **[SfM Refinement](https://qxstary.github.io/FoundLine/#sfm-refinement)** shows the average over eight Hypersim scenes and the results for each scene from Section G.2 of the supplement. COLMAP with SuperPoint provides the initial reconstruction. Each `+` row adds the corresponding line map for joint point–line bundle adjustment. The table reports median relative translation and rotation errors and pose accuracy at 5 mm / 0.5°.
 

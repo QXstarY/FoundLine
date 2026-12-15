@@ -16,14 +16,15 @@ const names = {
   colmap: 'COLMAP', lipV: 'LiP-Map <span>(VGGT)</span>',
   oursM: 'FoundLine <span>(Metric3Dv2)</span>', oursV: 'FoundLine <span>(VGGT)</span>'
 };
+const priors = [['M', 'Metric3Dv2'], ['V', 'VGGT']];
 const variants = {};
 for (const n of [1, 4]) {
-  for (const [key, prior] of [['M', 'Metric3Dv2'], ['V', 'VGGT']]) {
+  for (const [key, prior] of priors) {
     const id = 'lip' + key + n;
     const label = 'LiP-Map <span>(' + prior + ')</span>';
     names[id] = label + ' <small>n<sub>v</sub> = ' + n + '</small>';
-    variants[id] = '<div class="variant">' + label + ' <small title="Minimum supporting views">≥' +
-      n + (n === 1 ? ' view' : ' views') + '</small></div>';
+    variants[id] = '<div class="variant">' + label +
+      ' <small title="Minimum supporting views">≥' + n + '</small></div>';
   }
 }
 
@@ -99,7 +100,6 @@ const lengthText = (data, n) => value(n, data === mapping[0] ? 1 : 0);
 const scores = data => data[detectors[detector]];
 const five = data => data.thresholds.indexOf(5);
 const recall = (data, key) => scores(data)[key][0][five(data)];
-const gain = data => value((recall(data, 'oursV') / recall(data, 'clmap') - 1) * 100, 1) + '%';
 const highlight = (text, best) => best ? '<strong>' + text + '</strong>' : text;
 
 function barCell(width, text) {
@@ -119,16 +119,29 @@ function recallCells(data, key) {
     '<td class="rate">' + highlight(value(inliers, 1) + '%', inliers === maxInliers) + '</td>';
 }
 
-function mappingRows(shown) {
-  // Only Hypersim includes LiP-Map. Group the missing outdoor cells across its four variants.
-  const methods = [...new Set(shown.flatMap(d => Object.keys(scores(d))))];
-  const missing = methods.filter(key => shown.some(d => !scores(d)[key]));
-  return methods.map(key => row(key, shown.map(d => {
-    if (scores(d)[key]) return recallCells(d, key);
-    if (key !== missing[0]) return '';
-    return '<td class="missing" colspan="2" rowspan="' + missing.length +
-      '">LiP-Map was not evaluated on Tanks and Temples.</td>';
-  }).join(''), variants[key])).join('');
+function mappingTable(data) {
+  const rows = Object.keys(scores(data)).map(key => row(key, recallCells(data, key), variants[key])).join('');
+  const headings = ['Method', arr('Recall (m)'), arr('Inliers')].map(column).join('');
+  const caption = data.name + '<span class="visually-hidden"> with ' + detectors[detector] +
+    ' at 5 mm. Recall bars are scaled separately for each dataset.</span>';
+  const captionTag = narrow.matches ? '<caption class="visually-hidden">' : '<caption>';
+  return '<table class="scores map">' + captionTag + caption + '</caption>' +
+    '<colgroup><col class="method-col"><col><col class="rate-col"></colgroup>' +
+    '<thead><tr>' + headings + '</tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function gainTable(shown) {
+  const headings = column('Prior') + shown.map(d => column(d.name)).join('');
+  const rows = priors.map(([id, prior]) => {
+    const key = 'ours' + id;
+    const cells = shown.map(d => {
+      const gain = 100 * (recall(d, key) / recall(d, 'clmap') - 1);
+      return '<td>' + (gain > 0 ? '+' : '') + value(gain, 1) + '%</td>';
+    }).join('');
+    return row(key, cells, prior);
+  }).join('');
+  return '<div class="gain-panel"><table class="scores gains"><caption>FoundLine’s recall gain over CLMAP</caption>' +
+    '<thead><tr>' + headings + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
 }
 
 function poseCells(data, key, sfm) {
@@ -164,11 +177,12 @@ function table(style, description, datasets, titles, cols, rows) {
 
 function renderMapping() {
   const shown = narrow.matches ? [mapping[dataset]] : mapping;
-  table('map', detectors[detector] + ' line mapping at 5 mm. Bars show length recall within each dataset.',
-    shown.map(d => d.name), [arr('Length recall (m)'), arr('Inliers')],
-    '<col><col class="rate-col">', mappingRows(shown));
-  const stats = shown.map(d => '<strong>' + gain(d) + '</strong> on ' + d.name).join(' and ');
-  note.innerHTML = 'At 5 mm, FoundLine (VGGT) improves length recall over CLMAP by ' + stats + '.';
+  // Only Hypersim includes LiP-Map. Use the space under the shorter table for gains.
+  const columns = shown.map((d, i) => '<div>' + mappingTable(d) +
+    (i === shown.length - 1 ? gainTable(shown) : '') + '</div>');
+  board.innerHTML = '<div class="mapping-tables">' + columns.join('') + '</div>';
+  note.innerHTML = 'Length recall and inlier percentage at <strong>5 mm</strong>.' +
+    (shown.includes(mapping[0]) ? ' For LiP-Map, ≥1 and ≥4 indicate the minimum number of supporting views.' : '');
 }
 
 function renderRefinement() {
