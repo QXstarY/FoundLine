@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors | AAAI 2027</title>
+  <meta name="description" content="FoundLine uses foundation-model priors to reconstruct 3D lines from multiple views, refine planes, and recover missing lines. AAAI 2027 Main Technical Track.">
+  <meta name="author" content="Xingyu Qian, Hainan Cui, Mengqi Rong, Yabin Peng, Shuhan Shen">
+  <meta name="citation_title" content="FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors">
+  <meta name="citation_author" content="Qian, Xingyu">
+  <meta name="citation_author" content="Cui, Hainan">
+  <meta name="citation_author" content="Rong, Mengqi">
+  <meta name="citation_author" content="Peng, Yabin">
+  <meta name="citation_author" content="Shen, Shuhan">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <link rel="canonical" href="https://qxstary.github.io/FoundLine/">
+  <meta property="og:url" content="https://qxstary.github.io/FoundLine/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors">
+  <meta property="og:description" content="AAAI 2027 · Xingyu Qian, Hainan Cui, Mengqi Rong, Yabin Peng and Shuhan Shen">
+  <meta property="og:image" content="https://qxstary.github.io/FoundLine/assets/banner-v5/poster.webp">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="FoundLine point cloud and planes for a 3D reconstruction of a barn">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="main.js?v=5" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <!-- The desktop video contains the title. Reflow it as live type on narrow screens. -->
+      <div class="heading">
+        <p class="venue"><img src="assets/symbol.svg" width="23" height="27" alt="">AAAI 2027</p>
+        <h1 aria-label="FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors">Found<span>Line</span><span class="visually-hidden">: </span><span class="subtitle">Closed-Loop 3D Line Mapping<br> with Foundation-Model Priors</span></h1>
+      </div>
+      <div class="banner">
+        <div class="visual">
+          <video id="movie" width="2400" height="1000" poster="assets/banner-v5/poster.webp"
+                 data-playlist="assets/banner-v5/index.m3u8" muted loop playsinline preload="metadata"
+                 aria-label="FoundLine reconstructs a barn in five stages, from a point cloud and planes to the final line map.">
+            <img src="assets/banner-v5/poster.webp" alt="Point cloud and planes for the barn scene">
+          </video>
+        </div>
+        <div class="controls" hidden>
+          <div class="steps" role="group" aria-label="Jump to a reconstruction stage">
+            <button type="button" aria-label="Point cloud &amp; planes" aria-pressed="true" data-start="0" data-seek="0.6"></button>
+            <button type="button" aria-label="Initial line map" aria-pressed="false" data-start="1.61666" data-seek="3.3"></button>
+            <button type="button" aria-label="Joint optimization" aria-pressed="false" data-start="3.61666" data-seek="5"></button>
+            <button type="button" aria-label="Line augmentation" aria-pressed="false" data-start="5.61666" data-seek="7.55"></button>
+            <button type="button" aria-label="Final line map" aria-pressed="false" data-start="8.01666" data-seek="8.9"></button>
+          </div>
+          <div class="stage" aria-hidden="true"><span id="number">01</span> <span id="stage">Point cloud &amp; planes</span></div>
+          <button type="button" id="motion" aria-controls="movie" aria-label="Play animation">
+            <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 21 12 7 20Z"/></svg>
+            <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="credits">
+      <ul class="authors" aria-label="Authors">
+        <li><a href="https://qxstary.github.io/">Xingyu Qian</a><sup>1,2</sup></li>
+        <li><a href="https://3dv.ac.cn/en/faculty/hnc/">Hainan Cui</a><sup>1,2*</sup></li>
+        <li><a href="https://3dv.ac.cn/faculty/mqr/">Mengqi Rong</a><sup>2</sup></li>
+        <li><a href="https://dblp.org/pid/332/8901.html">Yabin Peng</a><sup>3</sup></li>
+        <li><a href="https://3dv.ac.cn/en/faculty/shs/">Shuhan Shen</a><sup>1,2*</sup></li>
+      </ul>
+      <details class="affiliations" open>
+        <summary>
+          <span><sup>1</sup>UCAS</span>
+          <span><sup>2</sup>CASIA</span>
+          <span><sup>3</sup>Southeast University</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 10h10M10 5v10"/></svg>
+        </summary>
+        <div class="institutions">
+          <p><sup>1</sup>School of Artificial Intelligence, University of Chinese Academy of Sciences</p>
+          <p><sup>2</sup>Beijing Key Laboratory of Industrial Embodied Intelligence, Institute of Automation, Chinese Academy of Sciences</p>
+          <p><sup>3</sup>School of Cyber Science and Engineering, Southeast University</p>
+        </div>
+      </details>
+      <p class="correspondence"><span>*</span> Corresponding authors</p>
+
+      <nav class="resources" aria-label="Paper resources">
+        <a href="#abstract" title="Read the paper abstract">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h6"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/3dv-casia/FoundLine" title="FoundLine repository on GitHub">
+          <svg viewBox="0 0 24 24" class="github" aria-hidden="true"><path d="M12 .7a11.56 11.56 0 0 0-3.66 22.53c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.41-1.26.74-1.55-2.57-.29-5.27-1.29-5.27-5.72 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.84 1.19 3.11 0 4.44-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.56 11.56 0 0 0 12 .7Z"/></svg>
+          Code
+        </a>
+        <a class="citation" href="#bibtex" aria-haspopup="dialog" title="Copy the BibTeX citation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
+          BibTeX
+        </a>
+      </nav>
+    </div>
+
+    <section class="abstract" id="paper" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>
+        We address the problem of reconstructing 3D line segments and their associated 2D observation tracks from multi-view images with known camera poses.
+        Existing proposal-based methods rely heavily on cross-view line matches and sparse 3D points, often missing valid 3D lines or reconstructing them inaccurately in weakly textured or low-parallax regions.
+        We introduce <strong class="wordmark">Found<span>Line</span></strong>, a closed-loop framework that incorporates foundation-model priors into matching-based 3D line mapping.
+        FoundLine first integrates monocular depth, surface normals, segmentation regions, and sparse points to construct multi-view-consistent plane priors.
+        These priors provide complementary plane- and depth-induced line proposals, while geometric filtering and history-aware selection improve proposal reliability.
+      </p>
+      <p>
+        The resulting initial line map is then fed back to refine the planar structure through prior-assisted plane reconstruction and joint point-line-plane optimization.
+        Finally, the optimized planes and geometric associations are used to recover missing line structures and observations, which are fused with the optimized initial map.
+        Experiments show that FoundLine substantially improves reconstruction completeness while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.
+      </p>
+    </section>
+  </main>
+
+  <dialog id="bibtex" aria-labelledby="cite-title">
+    <form method="dialog"><button class="close" aria-label="Close citation">×</button></form>
+    <h2 id="cite-title">BibTeX</h2>
+    <pre><code>@inproceedings{qian2027foundline,
+  title     = {{FoundLine}: Closed-Loop {3D} Line Mapping with Foundation-Model Priors},
+  author    = {Qian, Xingyu and Cui, Hainan and Rong, Mengqi and Peng, Yabin and Shen, Shuhan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+    <button type="button" id="copy" class="action" aria-live="polite">Copy BibTeX</button>
+  </dialog>
+</body>
+</html>
