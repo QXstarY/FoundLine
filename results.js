@@ -89,14 +89,16 @@
   selection(strip, button => {
     if (scene === button) return;
     scene = button;
+    strip.dispatchEvent(new CustomEvent('scenechange', { detail: scene.dataset.scene }));
     // Only scroll the thumbnail row, preserving the reader's vertical position.
     if (strip.scrollWidth > strip.clientWidth) {
       const bounds = button.getBoundingClientRect();
       const row = strip.getBoundingClientRect();
       strip.scrollLeft += bounds.left + bounds.width / 2 - row.left - row.width / 2;
     }
-    render();
+    if (!section.querySelector('#paper-figures').hidden) render();
   });
+  section.addEventListener('showfigures', render);
   selection(modes, button => {
     if (mode === button.dataset.mode) return;
     const bottom = modes.getBoundingClientRect().bottom;

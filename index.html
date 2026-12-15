@@ -27,9 +27,11 @@
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="results.css">
+  <link rel="stylesheet" href="results.css?v=2">
   <script src="main.js?v=6" defer></script>
-  <script src="results.js" defer></script>
+  <link rel="stylesheet" href="explore.css?v=1">
+  <script src="results.js?v=2" defer></script>
+  <script type="module" src="explore.js?v=1"></script>
 </head>
 <body>
   <main>
@@ -152,72 +154,148 @@
       <h2 class="section-title" id="qualitative-results">Qualitative Results</h2>
       <div class="scene-strip" role="group" aria-label="Choose a scene" hidden>
         <button type="button" data-scene="hypersim-006" data-source="Hypersim · ai_001_006" aria-pressed="true">
-          <img src="assets/results/hypersim-006/optimized-planes.png" loading="lazy" alt="">
+          <img src="assets/recon/hypersim-006/thumb.webp" loading="lazy" decoding="async" alt="">
           <span>Hypersim 006</span>
         </button>
         <button type="button" data-scene="shop-facade" data-source="Cambridge Landmarks · ShopFacade" aria-pressed="false">
-          <img src="assets/results/shop-facade/optimized-planes.png" loading="lazy" alt="">
+          <img src="assets/recon/shop-facade/thumb.webp" loading="lazy" decoding="async" alt="">
           <span>ShopFacade</span>
         </button>
         <button type="button" data-scene="caterpillar" data-source="Tanks and Temples · Caterpillar" aria-pressed="false">
-          <img src="assets/results/caterpillar/optimized-planes.png" loading="lazy" alt="">
+          <img src="assets/recon/caterpillar/thumb.webp" loading="lazy" decoding="async" alt="">
           <span>Caterpillar</span>
         </button>
         <button type="button" data-scene="church" data-source="Tanks and Temples · Church" aria-pressed="false">
-          <img src="assets/results/church/optimized-planes.png" loading="lazy" alt="">
+          <img src="assets/recon/church/thumb.webp" loading="lazy" decoding="async" alt="">
           <span>Church</span>
         </button>
         <button type="button" data-scene="aachen" data-source="Aachen" aria-pressed="false">
-          <img src="assets/results/aachen/optimized-planes.png" loading="lazy" alt="">
+          <img src="assets/recon/aachen/thumb.webp" loading="lazy" decoding="async" alt="">
           <span>Aachen</span>
         </button>
       </div>
-      <div class="result-stage">
-        <div class="result-pair">
-          <a href="assets/results/hypersim-006/optimized-planes.png" aria-haspopup="dialog">
-            <img src="assets/results/hypersim-006/optimized-planes.png" loading="lazy" alt="Optimized planes in the Hypersim 006 bedroom">
-            <span aria-hidden="true">Optimized planes</span>
-          </a>
-          <a href="assets/results/hypersim-006/final-lines.png" aria-haspopup="dialog">
-            <img src="assets/results/hypersim-006/final-lines.png" loading="lazy" alt="Final 3D line map of the Hypersim 006 bedroom">
-            <span aria-hidden="true">Final line map</span>
-          </a>
-        </div>
-        <figure class="result-comparison" hidden>
-          <div class="result-wipe">
-            <img class="after" alt="" draggable="false">
-            <img class="before" alt="" draggable="false">
-            <span class="split-marker" aria-hidden="true">
-              <svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg>
-            </span>
-            <input type="range" aria-label="Compare stages" min="0" max="100" value="50">
-          </div>
-          <figcaption>
-            <span class="before-label"></span>
-            <button type="button" class="expand-comparison" aria-label="Enlarge comparison" aria-haspopup="dialog" title="Enlarge comparison">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>
+      <div id="explorer" hidden>
+        <div class="view-bar">
+          <div class="view-choices" role="group" aria-label="View results">
+            <button type="button" data-view="orbit" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>3D view
             </button>
-            <span class="after-label"></span>
-          </figcaption>
-        </figure>
+            <button type="button" data-view="photo" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 17 5-5 3 3 4-5 6 7M14 2v20"/><circle cx="7" cy="9" r="1"/></svg>Photo overlay
+            </button>
+            <button type="button" data-view="figures" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z"/></svg>Figures
+            </button>
+          </div>
+          <div class="map-tools">
+            <button id="layers" type="button" aria-label="Layers" title="Layers and line width" aria-expanded="false" aria-controls="layer-panel">
+              <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Layers</span>
+            </button>
+            <button id="reset-map" type="button" aria-label="Reset view" title="Reset view (R)">
+              <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+            </button>
+            <button id="expand-map" type="button" aria-label="Expand viewer" title="Expand viewer">
+              <svg viewBox="0 0 24 24"><path class="expand-out" d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/><path class="expand-in" d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="interactive-map">
+          <div id="map-frame">
+            <div class="map-surface">
+              <img class="map-photo" alt="" draggable="false" hidden>
+              <div class="map-overlay"><canvas tabindex="0" aria-label="Interactive 3D reconstruction" aria-describedby="map-instructions"></canvas></div>
+              <div class="map-curtain" hidden>
+                <span class="split-marker" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+                <input aria-label="Reveal input photo on the left and projected geometry on the right" type="range" min="0" max="100" value="36">
+                <span class="original-tag">Photo</span><span class="projection-tag">Projection</span>
+              </div>
+            </div>
+            <div id="area-select" role="group" aria-label="Aachen coverage" hidden>
+              <button type="button" data-area="local" aria-pressed="true">Local</button>
+              <button type="button" data-area="full" aria-pressed="false">Full area</button>
+            </div>
+            <div class="map-scale">
+              <button type="button" data-factor="1.25" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+              <button type="button" data-factor="0.8" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+            </div>
+            <div class="map-loading" role="status" hidden><span>Loading reconstruction…</span><button id="retry-map" type="button" hidden>Retry</button></div>
+            <div id="layer-panel" class="map-popup" hidden>
+              <div class="popup-title">Layers<button type="button" aria-label="Close layers">×</button></div>
+              <div class="layer-list"></div>
+              <label class="stroke-setting"><span>Line width</span><input type="range" aria-label="Line width" min="0.4" max="2.4" step="0.1" value="1" /></label>
+              <button type="button" class="restore-layers">Restore stage defaults</button>
+            </div>
+            <div id="scene-info" class="map-popup" hidden>
+              <div class="popup-title"><span></span><button type="button" aria-label="Close scene details">×</button></div>
+              <p class="map-source"></p><p class="map-note"></p>
+            </div>
+          </div>
+          <div class="map-meta">
+            <div class="map-legend" aria-live="polite"></div>
+            <div class="map-hint" id="map-instructions"></div>
+            <button type="button" id="scene-details" title="Scene details" aria-label="Scene details" aria-expanded="false" aria-controls="scene-info">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.35"/></svg>
+            </button>
+          </div>
+          <div class="map-stages" role="group" aria-label="Reconstruction stage">
+            <button type="button" data-step="0" aria-pressed="false" aria-label="01 Plane priors"><span>01</span><b>Plane priors</b><b class="short-step">Priors</b></button>
+            <button type="button" data-step="1" aria-pressed="false" aria-label="02 Initial lines"><span>02</span><b>Initial lines</b><b class="short-step">Initial</b></button>
+            <button type="button" data-step="2" aria-pressed="false" aria-label="03 Joint optimization"><span>03</span><b>Joint optimization</b><b class="short-step">Optimize</b></button>
+            <button type="button" data-step="3" aria-pressed="false" aria-label="04 Line recovery"><span>04</span><b>Line recovery</b><b class="short-step">Recover</b></button>
+            <button type="button" data-step="4" aria-pressed="true" aria-label="05 Final line map"><span>05</span><b>Final line map</b><b class="short-step">Final</b></button>
+          </div>
+        </div>
       </div>
-      <div class="result-modes" role="group" aria-label="Choose a reconstruction view" hidden>
-        <button type="button" data-mode="pair" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
-          Planes &amp; Lines
-        </button>
-        <button type="button" data-mode="planes" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M5 18.5 12 22l7-3.5"/></svg>
-          Plane Refinement
-        </button>
-        <button type="button" data-mode="lines" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 5-9 8 5M12 7l6-3"/><circle cx="4" cy="19" r="2"/><circle cx="11" cy="7" r="2"/><circle cx="20" cy="15" r="2"/></svg>
-          Line Recovery
-        </button>
+      <div id="paper-figures">
+        <div class="result-stage">
+          <div class="result-pair">
+            <a href="assets/results/hypersim-006/optimized-planes.png" aria-haspopup="dialog">
+              <img src="assets/results/hypersim-006/optimized-planes.png" loading="lazy" alt="Optimized planes in the Hypersim 006 bedroom">
+              <span aria-hidden="true">Optimized planes</span>
+            </a>
+            <a href="assets/results/hypersim-006/final-lines.png" aria-haspopup="dialog">
+              <img src="assets/results/hypersim-006/final-lines.png" loading="lazy" alt="Final 3D line map of the Hypersim 006 bedroom">
+              <span aria-hidden="true">Final line map</span>
+            </a>
+          </div>
+          <figure class="result-comparison" hidden>
+            <div class="result-wipe">
+              <img class="after" alt="" draggable="false">
+              <img class="before" alt="" draggable="false">
+              <span class="split-marker" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg>
+              </span>
+              <input type="range" aria-label="Compare stages" min="0" max="100" value="50">
+            </div>
+            <figcaption>
+              <span class="before-label"></span>
+              <button type="button" class="expand-comparison" aria-label="Enlarge comparison" aria-haspopup="dialog" title="Enlarge comparison">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg>
+              </button>
+              <span class="after-label"></span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="result-modes" role="group" aria-label="Choose a reconstruction view" hidden>
+          <button type="button" data-mode="pair" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+            Planes &amp; Lines
+          </button>
+          <button type="button" data-mode="planes" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M5 18.5 12 22l7-3.5"/></svg>
+            Plane Refinement
+          </button>
+          <button type="button" data-mode="lines" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 18 5-9 8 5M12 7l6-3"/><circle cx="4" cy="19" r="2"/><circle cx="11" cy="7" r="2"/><circle cx="20" cy="15" r="2"/></svg>
+            Line Recovery
+          </button>
+        </div>
       </div>
       <p class="results-status visually-hidden" role="status"></p>
     </section>
   </main>
+
+  <dialog class="map-dialog" aria-label="Expanded 3D viewer"></dialog>
 
   <dialog class="result-viewer" aria-labelledby="scene-title">
     <header>

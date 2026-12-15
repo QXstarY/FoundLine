@@ -18,7 +18,7 @@
 }
 .scene-strip {
   display: flex;
-  gap: clamp(6px, 1.4vw, 18px);
+  gap: clamp(8px, 1.2vw, 16px);
   border-bottom: 1px solid var(--rule);
   overflow-x: auto;
   scrollbar-width: none;
@@ -29,7 +29,7 @@
 .scene-strip button {
   position: relative;
   flex: 1 0 6.6rem;
-  padding: 6px 2px 13px;
+  padding: 4px 0 11px;
   color: var(--text);
   font-size: .9rem;
   font-weight: 700;
@@ -40,9 +40,14 @@
 .scene-strip img {
   display: block;
   width: 100%;
-  height: clamp(46px, 6vw, 64px);
-  object-fit: contain;
+  aspect-ratio: 2.22;
+  border-radius: 6px;
+  object-fit: cover;
   margin-bottom: 9px;
+  transition: opacity .15s;
+}
+.scene-strip button[aria-pressed=false]:not(:hover) img {
+  opacity: .82;
 }
 .scene-strip button::after {
   content: "";
@@ -141,7 +146,7 @@
   background: var(--accent);
   box-shadow: 0 0 0 1px #ffffffc9;
 }
-.result-wipe .split-marker svg {
+.result-wipe .split-marker svg, #explorer .split-marker svg {
   width: 36px;
   height: 36px;
   position: absolute;
@@ -249,8 +254,8 @@
 .result-viewer .result-comparison figcaption { grid-template-columns: 1fr 1fr; }
 
 @media (max-width: 760px) {
-  .scene-strip button { font-size: .8125rem; padding-bottom: 10px; flex-basis: 6.1rem; }
-  .scene-strip img { margin-bottom: 7px; }
+  .scene-strip button { font-size: .8125rem; padding-bottom: 10px; flex-basis: max(6.1rem, 26%); }
+  .scene-strip img { margin-bottom: 7px; aspect-ratio: 1.8; }
   .result-modes button, .stage-picker button { font-size: .8125rem; padding-inline: 10px; }
   .result-modes button { gap: 5px; }
   .result-viewer { width: 100vw; height: 100dvh; border: 0; border-radius: 0; --plot-height: calc(100dvh - 8.75rem); }

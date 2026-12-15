@@ -1,0 +1,742 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "FoundLine",
+    "extras": {
+      "worldUp": [
+        0,
+        1,
+        0
+      ],
+      "dataset": "Aachen Day-Night",
+      "scene": "Aachen",
+      "local": true,
+      "pipeline": "Metric3D v2 + DeepLSD",
+      "minViews": 4,
+      "finalBounds": {
+        "min": [
+          695.7897754942,
+          -5.3764208289,
+          -168.351120216
+        ],
+        "max": [
+          771.9263108491,
+          34.9670339563,
+          -109.1193419117
+        ],
+        "center": [
+          733.85804317165,
+          14.7953065637,
+          -138.73523106385
+        ]
+      },
+      "imageSize": [
+        1670,
+        1085
+      ]
+    }
+  },
+  "scene": 4,
+  "scenes": [
+    {
+      "name": "Point cloud & planes",
+      "nodes": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Initial line map",
+      "nodes": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Joint optimization",
+      "nodes": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Line augmentation",
+      "nodes": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "Final line map",
+      "nodes": [
+        11,
+        12,
+        13
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "s1_points_view",
+      "mesh": 0,
+      "extras": {
+        "layer": "points_view"
+      }
+    },
+    {
+      "name": "s1_prior_planes",
+      "mesh": 1,
+      "extras": {
+        "layer": "prior_planes"
+      }
+    },
+    {
+      "name": "s1_frame_3950",
+      "camera": 0,
+      "matrix": [
+        -0.8532287166614505,
+        0.03813467670328146,
+        0.5201408496715005,
+        0.0,
+        -0.09049075866504404,
+        0.9713714543276564,
+        -0.21965636870712052,
+        0.0,
+        -0.5136264982070912,
+        -0.23448506167794553,
+        -0.8253511835512267,
+        0.0,
+        703.9714245512816,
+        -0.26156312576308743,
+        -178.89844702123773,
+        1.0
+      ]
+    },
+    {
+      "name": "s2_initial_lines",
+      "mesh": 2,
+      "extras": {
+        "layer": "initial_lines"
+      }
+    },
+    {
+      "name": "s2_frame_3950",
+      "camera": 0,
+      "matrix": [
+        -0.8532287166614505,
+        0.03813467670328146,
+        0.5201408496715005,
+        0.0,
+        -0.09049075866504404,
+        0.9713714543276564,
+        -0.21965636870712052,
+        0.0,
+        -0.5136264982070912,
+        -0.23448506167794553,
+        -0.8253511835512267,
+        0.0,
+        703.9714245512816,
+        -0.26156312576308743,
+        -178.89844702123773,
+        1.0
+      ]
+    },
+    {
+      "name": "s3_optimized_planes",
+      "mesh": 3,
+      "extras": {
+        "layer": "optimized_planes"
+      }
+    },
+    {
+      "name": "s3_optimized_lines",
+      "mesh": 4,
+      "extras": {
+        "layer": "optimized_lines"
+      }
+    },
+    {
+      "name": "s3_frame_3950",
+      "camera": 0,
+      "matrix": [
+        -0.8532287166614505,
+        0.03813467670328146,
+        0.5201408496715005,
+        0.0,
+        -0.09049075866504404,
+        0.9713714543276564,
+        -0.21965636870712052,
+        0.0,
+        -0.5136264982070912,
+        -0.23448506167794553,
+        -0.8253511835512267,
+        0.0,
+        703.9714245512816,
+        -0.26156312576308743,
+        -178.89844702123773,
+        1.0
+      ]
+    },
+    {
+      "name": "s4_final_base_lines",
+      "mesh": 5,
+      "extras": {
+        "layer": "final_base_lines"
+      }
+    },
+    {
+      "name": "s4_recovered_lines",
+      "mesh": 6,
+      "extras": {
+        "layer": "recovered_lines"
+      }
+    },
+    {
+      "name": "s4_frame_3950",
+      "camera": 0,
+      "matrix": [
+        -0.8532287166614505,
+        0.03813467670328146,
+        0.5201408496715005,
+        0.0,
+        -0.09049075866504404,
+        0.9713714543276564,
+        -0.21965636870712052,
+        0.0,
+        -0.5136264982070912,
+        -0.23448506167794553,
+        -0.8253511835512267,
+        0.0,
+        703.9714245512816,
+        -0.26156312576308743,
+        -178.89844702123773,
+        1.0
+      ]
+    },
+    {
+      "name": "s5_final_base_lines",
+      "mesh": 7,
+      "extras": {
+        "layer": "final_base_lines"
+      }
+    },
+    {
+      "name": "s5_recovered_lines",
+      "mesh": 6,
+      "extras": {
+        "layer": "recovered_lines"
+      }
+    },
+    {
+      "name": "s5_frame_3950",
+      "camera": 0,
+      "matrix": [
+        -0.8532287166614505,
+        0.03813467670328146,
+        0.5201408496715005,
+        0.0,
+        -0.09049075866504404,
+        0.9713714543276564,
+        -0.21965636870712052,
+        0.0,
+        -0.5136264982070912,
+        -0.23448506167794553,
+        -0.8253511835512267,
+        0.0,
+        703.9714245512816,
+        -0.26156312576308743,
+        -178.89844702123773,
+        1.0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "points_view",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "COLOR_0": 1
+          },
+          "mode": 0,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "prior_planes",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 2,
+            "COLOR_0": 3
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 4
+        }
+      ],
+      "extras": {
+        "planeCount": 93
+      }
+    },
+    {
+      "name": "initial_lines",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5
+          },
+          "mode": 1,
+          "material": 2
+        }
+      ]
+    },
+    {
+      "name": "optimized_planes",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 6,
+            "COLOR_0": 7
+          },
+          "mode": 4,
+          "material": 3,
+          "indices": 8
+        }
+      ],
+      "extras": {
+        "planeCount": 63
+      }
+    },
+    {
+      "name": "optimized_lines",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9
+          },
+          "mode": 1,
+          "material": 4
+        }
+      ]
+    },
+    {
+      "name": "final_base_lines",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 10
+          },
+          "mode": 1,
+          "material": 5
+        }
+      ]
+    },
+    {
+      "name": "recovered_lines",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 11
+          },
+          "mode": 1,
+          "material": 6
+        }
+      ]
+    },
+    {
+      "name": "final_base_lines",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 10
+          },
+          "mode": 1,
+          "material": 7
+        }
+      ]
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 1140000,
+      "target": 34962
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1140000,
+      "byteLength": 1140000,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 13548,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13548,
+      "byteLength": 13548,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27096,
+      "byteLength": 11316,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 38412,
+      "byteLength": 255096,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 293508,
+      "byteLength": 8064,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 301572,
+      "byteLength": 8064,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 309636,
+      "byteLength": 6552,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 316188,
+      "byteLength": 255096,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 571284,
+      "byteLength": 171408,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 742692,
+      "byteLength": 106200,
+      "target": 34962
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "count": 95000,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        696.0040283203125,
+        -12.297900199890137,
+        -177.26400756835938
+      ],
+      "max": [
+        781.52197265625,
+        44.1515998840332,
+        -96.68699645996094
+      ]
+    },
+    {
+      "bufferView": 1,
+      "count": 95000,
+      "type": "VEC3",
+      "componentType": 5126
+    },
+    {
+      "bufferView": 2,
+      "count": 1129,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        697.8763427734375,
+        -5.542966842651367,
+        -173.29495239257812
+      ],
+      "max": [
+        769.3362426757812,
+        33.96563720703125,
+        -110.44473266601562
+      ]
+    },
+    {
+      "bufferView": 3,
+      "count": 1129,
+      "type": "VEC3",
+      "componentType": 5126
+    },
+    {
+      "bufferView": 4,
+      "count": 2829,
+      "type": "SCALAR",
+      "componentType": 5125
+    },
+    {
+      "bufferView": 5,
+      "count": 21258,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        695.7908325195312,
+        -5.376568794250488,
+        -168.3455810546875
+      ],
+      "max": [
+        771.8623657226562,
+        34.9599723815918,
+        -109.1594467163086
+      ]
+    },
+    {
+      "bufferView": 6,
+      "count": 672,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        696.745361328125,
+        -5.51326847076416,
+        -160.5424346923828
+      ],
+      "max": [
+        769.3123168945312,
+        33.27241897583008,
+        -105.72073364257812
+      ]
+    },
+    {
+      "bufferView": 7,
+      "count": 672,
+      "type": "VEC3",
+      "componentType": 5126
+    },
+    {
+      "bufferView": 8,
+      "count": 1638,
+      "type": "SCALAR",
+      "componentType": 5125
+    },
+    {
+      "bufferView": 9,
+      "count": 21258,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        695.789794921875,
+        -5.376420974731445,
+        -168.3511199951172
+      ],
+      "max": [
+        771.9263305664062,
+        34.96703338623047,
+        -109.11933898925781
+      ]
+    },
+    {
+      "bufferView": 10,
+      "count": 14284,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        695.789794921875,
+        -5.376420974731445,
+        -168.3511199951172
+      ],
+      "max": [
+        771.9263305664062,
+        34.96703338623047,
+        -109.11933898925781
+      ]
+    },
+    {
+      "bufferView": 11,
+      "count": 8850,
+      "type": "VEC3",
+      "componentType": 5126,
+      "min": [
+        698.01513671875,
+        -4.813017845153809,
+        -164.2996063232422
+      ],
+      "max": [
+        769.803955078125,
+        30.578054428100586,
+        -112.45391845703125
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "points_view",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "prior_planes",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          0.34
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      },
+      "alphaMode": "BLEND",
+      "doubleSided": true
+    },
+    {
+      "name": "initial_lines",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.005605391624202723,
+          0.0202885630566524,
+          0.04970656598412723,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "optimized_planes",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          0.34
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      },
+      "alphaMode": "BLEND",
+      "doubleSided": true
+    },
+    {
+      "name": "optimized_lines",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.005605391624202723,
+          0.0202885630566524,
+          0.04970656598412723,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "final_base_lines",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.32314320911295075,
+          0.38132601143253014,
+          0.44520119451622786,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "recovered_lines",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.8549926081242338,
+          0.1119324278369056,
+          0.003346535763899161,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    },
+    {
+      "name": "final_base_lines",
+      "extensions": {
+        "KHR_materials_unlit": {}
+      },
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.005605391624202723,
+          0.0202885630566524,
+          0.04970656598412723,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 1
+      }
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_materials_unlit"
+  ],
+  "cameras": [
+    {
+      "name": "frame_3950",
+      "type": "perspective",
+      "perspective": {
+        "aspectRatio": 1.5391705069124424,
+        "yfov": 0.7746923960800551,
+        "znear": 0.05,
+        "zfar": 1400
+      }
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 848892,
+      "uri": "map.bin"
+    },
+    {
+      "byteLength": 2280000,
+      "uri": "points.bin"
+    }
+  ]
+}
