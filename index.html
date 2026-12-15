@@ -26,9 +26,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="results.css?v=5">
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=7" defer></script>
   <link rel="stylesheet" href="explore.css?v=2">
   <script type="module" src="results.js?v=5"></script>
   <script type="module" src="explore.js?v=3"></script>
@@ -98,7 +98,7 @@
           <svg viewBox="0 0 24 24" class="github" aria-hidden="true"><path d="M12 .7a11.56 11.56 0 0 0-3.66 22.53c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.71.08-.7.08-.7 1.16.08 1.78 1.19 1.78 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.41-1.26.74-1.55-2.57-.29-5.27-1.29-5.27-5.72 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07.74.81 1.19 1.84 1.19 3.11 0 4.44-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.56 11.56 0 0 0 12 .7Z"/></svg>
           Code
         </a>
-        <a class="citation" href="#bibtex" aria-haspopup="dialog" title="Copy the BibTeX citation">
+        <a class="citation" href="#bibtex" title="Jump to the BibTeX citation">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
           BibTeX
         </a>
@@ -279,6 +279,22 @@
         </button>
       </div>
     </section>
+
+    <section id="bibtex" aria-labelledby="cite-title">
+      <h2 class="section-title" id="cite-title">BibTeX</h2>
+      <div class="citation-box">
+        <button type="button" id="copy" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+          <span aria-live="polite">Copy BibTeX</span>
+        </button>
+        <pre><code><b>@inproceedings</b>{<wbr><strong>qian2027foundline</strong>,
+<span>  <b>title</b>     = {{FoundLine}: Closed-Loop {3D} Line Mapping with Foundation-Model Priors},</span>
+<span>  <b>author</b>    = {Qian, Xingyu and Cui, Hainan and Rong, Mengqi and Peng, Yabin and Shen, Shuhan},</span>
+<span>  <b>booktitle</b> = {Proceedings of the AAAI Conference on Artificial Intelligence},</span>
+<span>  <b>year</b>      = {2027}</span>
+}</code></pre>
+      </div>
+    </section>
   </main>
 
   <dialog class="map-dialog" aria-label="Expanded 3D viewer"></dialog>
@@ -329,18 +345,6 @@
       <button type="button" aria-pressed="false"><span>02 </span>Lines</button>
       <button type="button" aria-pressed="false"><span>03 </span>Optimization<span> &amp; recovery</span></button>
     </div>
-  </dialog>
-
-  <dialog id="bibtex" aria-labelledby="cite-title">
-    <form method="dialog"><button class="close" aria-label="Close citation">×</button></form>
-    <h2 id="cite-title">BibTeX</h2>
-    <pre><code>@inproceedings{qian2027foundline,
-  title     = {{FoundLine}: Closed-Loop {3D} Line Mapping with Foundation-Model Priors},
-  author    = {Qian, Xingyu and Cui, Hainan and Rong, Mengqi and Peng, Yabin and Shen, Shuhan},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}</code></pre>
-    <button type="button" id="copy" class="action" aria-live="polite">Copy BibTeX</button>
   </dialog>
 </body>
 </html>

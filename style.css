@@ -161,7 +161,7 @@ summary::-webkit-details-marker { display: none; }
   justify-content: center;
   gap: 12px;
 }
-.resources a, .action {
+.resources a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -177,7 +177,7 @@ summary::-webkit-details-marker { display: none; }
   padding: 10px 22px;
   transition: background-color .15s, border-color .15s, color .15s;
 }
-.resources svg, summary svg {
+.resources svg, summary svg, #copy svg {
   width: 1.23em;
   height: 1.23em;
   stroke: currentColor;
@@ -188,11 +188,11 @@ summary::-webkit-details-marker { display: none; }
 }
 .resources .github { width: 1.32em; height: 1.32em; fill: currentColor; stroke: none; }
 .resources .citation { color: var(--ink); background: white; border-color: #bccbd7; }
-.resources a:hover, .action:hover { background: #23476a; border-color: #23476a; }
+.resources a:hover { background: #23476a; border-color: #23476a; }
 .resources .citation:hover { background: #f5f9fc; border-color: #6f879d; }
 
 /* The small registration marks echo the corners of the banner. */
-.abstract, .pipeline .section-title {
+.abstract, .pipeline .section-title, #bibtex {
   width: min(60rem, 100% - clamp(32px, 8vw, 88px));
   margin-inline: auto;
 }
@@ -202,7 +202,7 @@ summary::-webkit-details-marker { display: none; }
   font-size: 1rem;
   line-height: 1.5;
 }
-.abstract, .section-title, .pipeline { scroll-margin-top: 2rem; }
+.abstract, .section-title, .pipeline, #bibtex { scroll-margin-top: 2rem; }
 .section-title {
   display: flex;
   align-items: center;
@@ -306,7 +306,54 @@ summary::-webkit-details-marker { display: none; }
 .pipeline-stages a:is(:hover,:focus-visible) .stage-title { color: var(--rust); }
 .pipeline-stages a:is(:hover,:focus-visible) .stage-title::after { background: var(--rust); }
 
-/* Citation dialog */
+/* Keep the citation readable and selectable even without JavaScript. */
+#bibtex { padding-bottom: clamp(40px, 6vw, 80px); }
+.citation-box {
+  margin-top: 20px;
+  padding: clamp(16px, 2.3vw, 24px);
+  background: var(--mist);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+.citation-box pre {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font: clamp(.79rem, 1.45vw, .9rem)/1.7 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+.citation-box code { font: inherit; }
+.citation-box code b { color: #35658a; font-weight: 400; }
+.citation-box code strong { color: var(--rust); }
+/* Indent wrapped fields without adding spaces to the copied entry. */
+.citation-box code span {
+  display: block;
+  white-space: pre-wrap;
+  padding-left: 4ch;
+  text-indent: -4ch;
+}
+#copy {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  margin: -7px 0 -8px 12px;
+  padding: 0 13px;
+  min-width: 8rem;
+  min-height: 36px;
+  background: white;
+  border: 1px solid #c7d4df;
+  border-radius: 2rem;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+#copy:hover { color: var(--rust); border-color: var(--accent); }
+@media (max-width: 34rem) {
+  .citation-box { display: flex; flex-direction: column-reverse; gap: 12px; }
+  #copy { margin: 0; align-self: flex-end; min-height: 42px; }
+}
+
+/* Shared viewer and results dialogs */
 body:has(dialog[open]) { overflow: hidden; }
 dialog {
   width: min(45rem, 92vw);
@@ -322,8 +369,6 @@ dialog::backdrop { background: #081b3080; backdrop-filter: blur(4px); }
 .close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; font-size: 1.6rem; border-radius: 50%; }
 .close:hover { background: var(--mist); }
 dialog h2 { font-size: clamp(1.33rem, 3vw, 1.7rem); line-height: 1.26; letter-spacing: -.035em; }
-pre { background: var(--mist); padding: 18px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin: 22px 0 0; font-size: .91rem; }
-.action { margin-top: 24px; font-size: .9375rem; }
 
 /* The figure opens in a native dialog, with the original PDF always available. */
 .viewer {
@@ -458,10 +503,9 @@ pre { background: var(--mist); padding: 18px; border-radius: 10px; white-space: 
   .viewer-navigation button { padding: 0 clamp(5px, 2.3vw, 16px); font-size: .8125rem; }
   .viewer-navigation button span { display: none; }
   .figure-pdf { padding-inline: 5px; }
-  pre { font-size: .85rem; padding: 12px 10px; }
-  pre code { font-size: inherit; }
 }
 @media (max-width: 370px) {
+  .citation-box { padding-inline: 10px; }
   .resources a { font-size: .875rem; padding-inline: 10px; }
   .affiliations summary { gap: 7px; font-size: .83rem; }
   .stage { font-size: .9rem; }

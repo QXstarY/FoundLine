@@ -128,50 +128,35 @@ loadBanner().catch(error => {
 });
 setPlayButton();
 
-// Native anchors handle the abstract. The citation link opens a shareable dialog.
-const dialogs = [...document.querySelectorAll('dialog')];
-function showResource() {
-  const target = dialogs.find(dialog => dialog.id && '#' + dialog.id === location.hash);
-  for (const dialog of dialogs) {
-    if (dialog.open && dialog !== target) dialog.close();
-  }
-  if (target && !target.open) {
-    target.showModal();
-    target.scrollTop = 0;
-  }
-  playIfVisible();
-}
-for (const dialog of dialogs) {
+// Close a viewer when clicking its backdrop or navigating to a page section.
+for (const dialog of document.querySelectorAll('dialog')) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
         event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => {
-    if (location.hash === '#' + dialog.id) {
-      history.replaceState(null, '', location.pathname + location.search);
-    }
-    playIfVisible();
-  });
+  dialog.addEventListener('close', playIfVisible);
 }
-window.addEventListener('hashchange', showResource);
-showResource();
+window.addEventListener('hashchange', () => {
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+});
 
 const copy = document.querySelector('#copy');
+const copyLabel = copy.querySelector('span');
+const citation = document.querySelector('#bibtex code');
 let resetCopy;
+copy.hidden = false;
 copy.addEventListener('click', async () => {
-  const citation = document.querySelector('#bibtex code');
   try {
     await navigator.clipboard.writeText(citation.textContent);
-    copy.textContent = 'Copied';
+    copyLabel.textContent = 'Copied';
   } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren(citation);
-    copy.textContent = 'Text selected · copy manually';
+    window.getSelection().selectAllChildren(citation);
+    copyLabel.textContent = 'Text selected · copy manually';
   }
   clearTimeout(resetCopy);
-  resetCopy = setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2200);
+  resetCopy = setTimeout(() => { copyLabel.textContent = 'Copy BibTeX'; }, 2200);
 });
 
 // Keep all four views on the same figure. Bounds use the paper's 2:1 aspect ratio.
