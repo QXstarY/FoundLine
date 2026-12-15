@@ -104,7 +104,7 @@ function buildHome(name,camera,meta,layers) {
   const extents=samples.map(bounds);
   const c=extents.map(b=>(b[0]+b[1])/2);
   h.center=basis.reduce((v,b,i)=>add(v,mul(b,c[i])),[0,0,0]);
-  h.dist=2.55*Math.max(...extents.map(b=>b[1]-b[0]));
+  h.dist=1.275*Math.max(...extents.map(b=>b[1]-b[0]));
   const project = j => bounds(samples[j].map((x,i)=>(x-c[j])/(1+(samples[2][i]-c[2])/h.dist)));
   const [x0,x1]=project(0), [y0,y1]=project(1);
   h.footprint=[x1-x0, y1-y0];

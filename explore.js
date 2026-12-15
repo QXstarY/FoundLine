@@ -1,4 +1,4 @@
-import {getModel, homePose, projection, makeRenderer} from './geometry.js?v=1';
+import {getModel, homePose, projection, makeRenderer} from './geometry.js?v=2';
 
 const section=document.querySelector('#results');
 const strip=section.querySelector('.scene-strip');
